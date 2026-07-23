@@ -1,0 +1,650 @@
+
+<!-- saved from url=(0052)file:///C:/Users/o.sulaymonov/Downloads/index_5.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ҳуқуқий билим баҳолаш · Legislation Assessment</title>
+<!--
+  FIREBASE SETUP — paste your 6 config values in the FIREBASE_CONFIG
+  block further down. Until then, the app runs in LOCAL mode (results
+  stay on each device). After pasting, results save automatically to
+  your shared Firebase database and the admin sees everyone live.
+-->
+<style>
+  :root{
+    --ink:#12202b; --ink-soft:#3a4c5a; --paper:#f3efe6; --card:#ffffff;
+    --line:#d9d2c4; --brass:#a67c2e; --brass-deep:#6f5015; --teal:#0f5c63;
+    --teal-soft:#e5f0f0; --ok:#1f7a4d; --bad:#b23b3b; --bad-soft:#f6e4e2;
+    --ok-soft:#e2f0e7; --shadow:0 1px 0 #efe9dc,0 12px 34px -22px rgba(18,32,43,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 100% 0,#efe7d6 0,transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    line-height:1.5; padding:24px 16px 64px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  h1,h2,h3{font-family:inherit;font-weight:600;line-height:1.15;margin:0}
+  .eyebrow{font:600 12px/1 ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-deep)}
+  .masthead{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
+  .masthead h1{font-size:30px;letter-spacing:-.01em;margin-top:6px}
+  .masthead .sub{color:var(--ink-soft);font-size:15px;margin-top:4px}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;margin:22px 0}
+  .tab{border:1px solid var(--line);background:#fbf8f0;color:var(--ink-soft);
+    padding:8px 16px;border-radius:2px;cursor:pointer;font:600 13px/1 ui-sans-serif,system-ui;
+    letter-spacing:.02em}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fbf8f0;border-color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+    box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+  .card h2{font-size:20px}
+  .card h2 .num{color:var(--brass);font-variant-numeric:tabular-nums;margin-right:10px}
+  label{display:block;font:600 12px/1.4 ui-sans-serif,system-ui;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-soft);margin:14px 0 6px}
+  input,select,textarea{width:100%;font:15px/1.4 inherit;color:var(--ink);
+    background:#fffef9;border:1px solid var(--line);border-radius:2px;padding:10px 12px}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+  textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:120px}
+  .btn{font:600 14px/1 ui-sans-serif,system-ui;letter-spacing:.02em;cursor:pointer;
+    border:1px solid var(--ink);background:var(--ink);color:#fbf8f0;padding:12px 22px;
+    border-radius:2px;transition:transform .06s}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.brass{background:var(--brass);border-color:var(--brass-deep)}
+  .btn.small{padding:7px 13px;font-size:12.5px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  .row>*{flex:1;min-width:180px}
+  .hint{font:13px/1.5 ui-sans-serif,system-ui;color:var(--ink-soft)}
+  .pill{display:inline-block;font:600 11px/1 ui-sans-serif,system-ui;letter-spacing:.06em;
+    text-transform:uppercase;padding:5px 9px;border-radius:100px;background:var(--teal-soft);
+    color:var(--teal);border:1px solid #cfe3e3}
+  .pill.core{background:#f4ecd8;color:var(--brass-deep);border-color:#e4d3a6}
+  .q{border-top:1px solid var(--line);padding:18px 0}
+  .q:first-of-type{border-top:none}
+  .q .qtop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .q p.stem{font-size:17px;margin:8px 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:2px;padding:11px 13px;cursor:pointer;background:#fffef9}
+  .opt:hover{border-color:var(--brass)}
+  .opt input{width:auto;flex:none;margin-top:3px}
+  .opt.correct{background:var(--ok-soft);border-color:#a9d3ba}
+  .opt.wrong{background:var(--bad-soft);border-color:#e2b3ad}
+  .src{font:12px/1.4 ui-sans-serif,system-ui;color:var(--brass-deep);margin-top:8px}
+  .src a{color:inherit}
+  .score{font-size:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font:14px/1.4 ui-sans-serif,system-ui}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:8px;background:#eee7d6;border-radius:100px;overflow:hidden;min-width:80px}
+  .bar>i{display:block;height:100%;background:var(--teal)}
+  .bar.low>i{background:var(--bad)} .bar.mid>i{background:var(--brass)}
+  .empty{text-align:center;color:var(--ink-soft);padding:40px 10px;font:15px/1.5 ui-sans-serif,system-ui}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
+    color:#fbf8f0;padding:12px 20px;border-radius:3px;font:600 14px ui-sans-serif,system-ui;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .barlabel{display:flex;align-items:center;gap:10px}
+  .barlabel .bar{flex:1}
+  .muted{color:var(--ink-soft);font:13px ui-sans-serif,system-ui}
+  @media(max-width:620px){.split{grid-template-columns:1fr}.masthead h1{font-size:24px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head><body><div class="wrap">
+  <div class="masthead">
+    <div class="eyebrow">Марказий банк · Ҳуқуқий тайёргарлик</div>
+    <h1>Legislation Knowledge Assessment</h1>
+    <div class="sub">Ходимларнинг қонунчилик бўйича билимини баҳолаш ва статистик ҳисоботлар</div>
+  </div>
+
+  <div id="sessionbar" style="display:none;justify-content:space-between;align-items:center;
+       gap:12px;flex-wrap:wrap;margin:-8px 0 4px">
+    <div class="muted" id="who"></div>
+    <button class="btn small ghost" onclick="logout()">Чиқиш · Sign out</button>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs" style="display:none">
+    <button class="tab" role="tab" data-view="take">Тест топшириш · Take</button>
+    <button class="tab" role="tab" data-view="reports">Ҳисоботлар · Reports</button>
+    <button class="tab" role="tab" data-view="admin">Саволлар · Questions</button>
+  </div>
+
+  <div id="app"><div class="card" style="max-width:420px;margin:8px auto">
+    <span class="eyebrow">Кириш · Sign in</span>
+    <h2 style="margin-top:8px">Тизимга кириш</h2>
+    <p class="muted" style="margin-top:4px">Ҳар бир ходим фақат ўз натижаларини кўради.<br>Each user sees only their own assessment.</p>
+    <label>Логин · Login</label><input id="li" autocomplete="username" placeholder="oybek.s">
+    <label>Парол · Password</label><input id="lp" type="password" autocomplete="current-password">
+    <div id="lerr" class="src" style="color:var(--bad);min-height:16px;margin-top:8px"></div>
+    <div style="margin-top:8px"><button class="btn brass" id="lbtn">Кириш · Sign in</button></div>
+    <p class="muted" style="margin-top:12px;font-size:11px">Онлайн режим · Online (results collected centrally)</p>
+  </div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="./Ҳуқуқий билим баҳолаш · Legislation Assessment_files/firebase-app-compat.js.Без названия"></script>
+<script src="./Ҳуқуқий билим баҳолаш · Legislation Assessment_files/firebase-firestore-compat.js.Без названия"></script>
+<script>
+/* ============================================================
+   FIREBASE CONFIG  —  PASTE YOUR 6 VALUES HERE
+   Get them from Firebase console: Project settings > General >
+   "Your apps" > SDK setup and configuration > Config.
+   Leave as-is to run in LOCAL mode (results stay on each device).
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey:            "AIzaSyB6pPrzIZ8oNwQYYIoiCxakqBApbhe8Cmg",
+  authDomain:        "legislation-quiz.firebaseapp.com",
+  projectId:         "legislation-quiz",
+  storageBucket:     "legislation-quiz.firebasestorage.app",
+  messagingSenderId: "657159358594",
+  appId:             "1:657159358594:web:a324e1b951f3caf4a90c9b"
+};
+
+/* Detect whether config is filled in */
+const FB_READY = !Object.values(FIREBASE_CONFIG).some(v => String(v).startsWith("PASTE_"));
+let FBDB = null;
+if (FB_READY) {
+  try { firebase.initializeApp(FIREBASE_CONFIG); FBDB = firebase.firestore(); }
+  catch(e){ console.error("Firebase init failed:", e); }
+}
+</script>
+<script>
+/* ============================================================
+   DIVISIONS & LEGISLATION
+   ============================================================ */
+const DIVISIONS = {
+  banking: {
+    name:"Banking licensing & registration",
+    name_uz:"Банк фаолиятига рухсат бериш ва рўйхатга олиш",
+    laws:["l_banks","l_cbu","l_permit","l_audit"]
+  },
+  nonbank: {
+    name:"Licensing of non-bank credit organisations",
+    name_uz:"Нобанк кредит ташкилотларини лицензиялаш",
+    laws:["l_banks","l_cbu","l_payments","l_nbco"]
+  },
+  personnel: {
+    name:"Assessing key personnel of banks",
+    name_uz:"Банкларнинг раҳбар ходимларини баҳолаш",
+    laws:["l_banks","l_cbu","l_permit"]
+  }
+};
+const LAWS = {
+  l_banks:{title:"Банклар ва банк фаолияти тўғрисидаги Қонун",url:"https://lex.uz/docs/4581969"},
+  l_cbu:{title:"Марказий банк тўғрисидаги Қонун",url:"https://lex.uz/docs/4590452"},
+  l_permit:{title:"Банк фаолиятига рухсат бериш тартиби ва шартлари тўғрисидаги НИЗОМ",url:"https://lex.uz/docs/4909887"},
+  l_audit:{title:"Банк аудити ва аудитор малака сертификати тўғрисидаги НИЗОМ",url:"https://lex.uz/docs/6461737"},
+  l_payments:{title:"Тўловлар ва тўлов тизимлари тўғрисидаги Қонун",url:"https://lex.uz/docs/4575786"},
+  l_nbco:{title:"Нобанк кредит ташкилотлари ва микромолиялаштириш тўғрисидаги Қонун",url:"https://lex.uz/docs/5972411"}
+};
+
+/* ============================================================
+   QUESTION BANK  —  EDIT HERE (or use the Questions tab)
+   scope: "core"  -> asked to everyone
+   scope: division-key -> only that division
+   answer = index of correct option (0-based)
+   NOTE: These are STARTER questions to make the app usable.
+   Replace with your own verified items from the sources above.
+   ============================================================ */
+const QUIZ_SIZE = 10;   // questions per attempt
+
+const SEED = [
+  {id:"v0",scope:"core",law:"l_banks",stem:"Тижорат банкининг (микромолия банки бундан мустасно) устав капиталининг энг кам миқдори 2025 йил 1 январдан эътиборан қанчани ташкил этиши керак?",opts:["1 триллион сўм","500 миллиард сўм","350 миллиард сўм","50 миллиард сўм"],answer:1},
+  {id:"v1",scope:"core",law:"l_banks",stem:"Микромолия банки устав капиталининг энг кам миқдори қанча?",opts:["500 миллиард сўм","350 миллиард сўм","100 миллиард сўм","50 миллиард сўм"],answer:3},
+  {id:"v2",scope:"core",law:"l_banks",stem:"Ўзбекистонда банклар қайси ташкилий-ҳуқуқий шаклда ташкил этилади?",opts:["Унитар корхона","Масъулияти чекланган жамият","Акциядорлик жамияти","Хусусий корхона"],answer:2},
+  {id:"v3",scope:"core",law:"l_banks",stem:"Банкларни лицензиялаш тартиб-таомили неча босқичдан иборат?",opts:["Уч босқич","Бир босқич: ягона лицензия","Тўрт босқич","Икки босқич: дастлабки рухсатнома, сўнг рўйхатдан ўтказиш ва лицензия"],answer:3},
+  {id:"v4",scope:"core",law:"l_banks",stem:"Банкнинг устав капиталида бир шахс эгалик қилиши учун Марказий банк рухсати талаб этиладиган энг паст улуш чегараси қанча?",opts:["10 фоиз ва ундан кўп","1 фоиз ва ундан кўп","5 фоиз ва ундан кўп","20 фоиз ва ундан кўп"],answer:2},
+  {id:"v5",scope:"core",law:"l_banks",stem:"Қуйидагилардан қайси бири банклар учун тақиқланган фаолиятдир?",opts:["Кредит бериш","Валюта операциялари","Тўловларни амалга ошириш","Бевосита ишлаб чиқариш, савдо ва суғурта фаолияти"],answer:3},
+  {id:"v6",scope:"core",law:"l_cbu",stem:"Марказий банк фаолиятининг асосий мақсади нима?",opts:["Иложи борича кўп фойда олиш","Давлат бюджетини тўлдириш","Экспортни рағбатлантириш","Нархлар барқарорлигини таъминлаш"],answer:3},
+  {id:"v7",scope:"core",law:"l_cbu",stem:"Марказий банк устав капиталининг миқдори қанча?",opts:["1 триллион сўм","500 миллиард сўм","100 миллиард сўм","350 миллиард сўм"],answer:0},
+  {id:"v8",scope:"core",law:"l_cbu",stem:"Марказий банк кимга ҳисобдор?",opts:["Олий Мажлис Сенатига","Молия вазирлигига","Президент Администрациясига","Вазирлар Маҳкамасига"],answer:0},
+  {id:"v9",scope:"core",law:"l_cbu",stem:"Марказий банк учун қуйидагилардан қайси бири тақиқланган?",opts:["Ҳисоб-китоб қоидаларини белгилаш","Пул белгиларини муомалага киритиш","Тижорат фаолияти билан шуғулланиш","Пул-кредит сиёсатини юритиш"],answer:2},
+  {id:"v10",scope:"core",law:"l_cbu",stem:"Марказий банк пул-кредит сиёсатининг асосий йўналишларини келгуси йил учун қачон ишлаб чиқиши керак?",opts:["Президент топшириғига кўра исталган вақтда","Молия йили бошланишидан камида 30 кун олдин","Ҳар чоракда","Молия йили бошлангандан кейин"],answer:1},
+  {id:"v11",scope:"core",law:"l_cbu",stem:"Марказий банкнинг норматив-ҳуқуқий ҳужжатлари кимга нисбатан мажбурий?",opts:["Фақат банкларга","Фақат нобанк кредит ташкилотларига","Фақат давлат органларига","Ўзбекистон ҳудудидаги барча жисмоний ва юридик шахсларга"],answer:3},
+  {id:"v12",scope:"banking",law:"l_banks",stem:"Банкни ташкил этишга доир дастлабки рухсатномани ким беради?",opts:["Адлия вазирлиги","Вазирлар Маҳкамаси","Марказий банк","Молия вазирлиги"],answer:2},
+  {id:"v13",scope:"banking",law:"l_banks",stem:"Банк таъсисчилари банк ташкил этиш тўғрисида қарор қабул қилгач, дастлабки рухсатнома учун аризани қанча муддатда топшириши керак?",opts:["Уч ойдан кечиктирмай","Ўн беш кун ичида","Олти ойдан кечиктирмай","Бир йил ичида"],answer:0},
+  {id:"v14",scope:"banking",law:"l_banks",stem:"Дастлабки рухсатнома олингач, давлат рўйхатидан ўтказиш ва лицензия учун ариза қанча муддатда топширилиши керак?",opts:["Олти ойдан кечиктирмай","Ўттиз кун ичида","Бир йилдан кечиктирмай","Уч ойдан кечиктирмай"],answer:0},
+  {id:"v15",scope:"banking",law:"l_banks",stem:"Банкни давлат рўйхатидан ўтказиш ва лицензия бериш қандай амалга оширилади?",opts:["Рўйхатдан ўтказиш билан бир вақтда лицензия берилади","Лицензия умуман талаб этилмайди","Лицензия рўйхатдан олдин берилади","Аввал рўйхат, бир йилдан кейин лицензия"],answer:0},
+  {id:"v16",scope:"banking",law:"l_permit",stem:"«Банк фаолиятига рухсат бериш тартиби ва шартлари тўғрисидаги» Низом нималарни тартибга солади?",opts:["Фақат ички аудит","Фақат меҳнатга ҳақ тўлаш","Фақат солиқ ҳисоб-китоблари","Рухсат бериш, ходимларни баҳолаш, бўлинмаларни очиш-ёпиш ва тугатиш"],answer:3},
+  {id:"v17",scope:"banking",law:"l_permit",stem:"Банк уставига киритилган ўзгартириш ва қўшимчалар қандай расмийлаштирилади?",opts:["Марказий банкда рўйхатдан ўтказилади","Ҳеч қандай расмийлаштириш талаб этилмайди","Фақат акциядорлар йиғилиши баённомаси билан","Адлия вазирлигида тасдиқланади"],answer:0},
+  {id:"v18",scope:"banking",law:"l_audit",stem:"Банкларнинг аудиторлик текширувини ўтказиш ҳуқуқи аудиторга нима асосида берилади?",opts:["Махсус малака сертификати","Банк раҳбарининг розилиги","Олий маълумот дипломи","Аудиторлар уюшмасига аъзолик"],answer:0},
+  {id:"v19",scope:"banking",law:"l_audit",stem:"Банк аудити тўғрисидаги Низом қайси орган билан келишилган ҳолда қабул қилинган?",opts:["Адлия вазирлиги","Олий суд","Иқтисодиёт ва молия вазирлиги","Бош прокуратура"],answer:2},
+  {id:"v20",scope:"banking",law:"l_audit",stem:"Банк аудити тўғрисидаги Низом асосан қайси субъектларга нисбатан қўлланилади?",opts:["Барча тижорат корхоналари","Суғурта компаниялари","Давлат бюджет ташкилотлари","Банк ва банклар гуруҳи"],answer:3},
+  {id:"v21",scope:"banking",law:"l_banks",stem:"Чет эл банки Ўзбекистонда банк ташкил этишда иштирок этса, нима талаб этилади?",opts:["Ҳеч қандай қўшимча ҳужжат","Фақат таржима қилинган устав","Фақат Президент рухсати","Чет эл банки ваколатли органининг тегишли ҳужжатлари қўшимча тақдим этилади"],answer:3},
+  {id:"v22",scope:"banking",law:"l_banks",stem:"Марказий банк акциядорга (ҳал этувчи эгаликка) қарши чора кўриши мумкин, агар акциядор:",opts:["Бошқа шаҳарда яшаса","Чет эл фуқароси бўлса","Банк барқарорлигига хавф туғдирса ёки талабларга мос бўлмаса","Ёши катта бўлса"],answer:2},
+  {id:"v23",scope:"nonbank",law:"l_nbco",stem:"Нобанк кредит ташкилотлари учун қуйидагилардан қайси бири қатъий тақиқланган?",opts:["Лизинг хизматлари","Аҳолидан омонат (депозит) жалб этиш","Факторинг хизматлари","Микрокредит бериш"],answer:1},
+  {id:"v24",scope:"nonbank",law:"l_nbco",stem:"Микромолиялаштиришда жисмоний шахсга бериладиган микроқарзнинг энг кўп миқдори қанча?",opts:["50 миллион сўм","100 миллион сўм","10 миллион сўм","500 миллион сўм"],answer:1},
+  {id:"v25",scope:"nonbank",law:"l_nbco",stem:"Қуйидагилардан қайси бири нобанк кредит ташкилотига мисол бўла олади?",opts:["Валюта биржаси","Ломбард","Тижорат банки","Қимматли қоғозлар депозитарийси"],answer:1},
+  {id:"v26",scope:"nonbank",law:"l_nbco",stem:"Нобанк кредит ташкилотининг фаолиятига доир маблағ манбаи бўла оладими — аҳоли депозитлари?",opts:["Йўқ; манба ўз маблағлари, банк кредитлари ва иштирокчилар қарзларидир","Ҳа, Марказий банк рухсати билан","Ҳа, фақат юридик шахс депозитлари","Ҳа, депозитлар асосий манба"],answer:0},
+  {id:"v27",scope:"nonbank",law:"l_nbco",stem:"Нобанк кредит ташкилотлари фаолиятини ким тартибга солади ва назорат қилади?",opts:["Савдо-саноат палатаси","Иқтисодиёт вазирлиги","Статистика агентлиги","Марказий банк"],answer:3},
+  {id:"v28",scope:"nonbank",law:"l_nbco",stem:"Микромолия ва факторинг ташкилотлари қандай ҳолда пруденциал нормативларга риоя этиши шарт?",opts:["Ҳеч қачон","Фақат давлат гранти олганда","Жалб этилган қарз маблағлари ҳисобидан фаолият юритганда","Фақат банк кредити олганда"],answer:2},
+  {id:"v29",scope:"nonbank",law:"l_payments",stem:"«Электрон пул» деганда нима тушунилади?",opts:["Банкдаги нақд пул қолдиғи","Кредит карта лимити","Эмитентнинг электрон шаклдаги шартсиз ва чақириб олинмайдиган пул мажбуриятлари","Қимматли қоғоз"],answer:2},
+  {id:"v30",scope:"nonbank",law:"l_payments",stem:"«Клиринг» нима?",opts:["Валюта айирбошлаш","Иштирокчиларнинг ўзаро талаб ва мажбуриятларини йиғиш, таққослаш ва ҳисобга ўтказиш","Кредит бериш жараёни","Нақд пул чоп этиш"],answer:1},
+  {id:"v31",scope:"nonbank",law:"l_payments",stem:"Тўлов тизимлари муҳимлигига кўра қандай турларга бўлинади?",opts:["Катта ва кичик","Муҳим тўлов тизимлари ва бошқа тўлов тизимлари","Давлат ва хусусий","Ички ва ташқи"],answer:1},
+  {id:"v32",scope:"nonbank",law:"l_payments",stem:"«Тўлов ташкилоти» қандай субъект?",opts:["Марказий банкнинг бўлими","Тижорат банки","Банк ҳисобланмайдиган, тўлов хизматлари кўрсатувчи юридик шахс","Суғурта ташкилоти"],answer:2},
+  {id:"v33",scope:"nonbank",law:"l_payments",stem:"«Тўлов тизими» деган сўзларни ўз номида ким ишлата олади?",opts:["Фақат Марказий банк","Фақат тўлов тизими оператори бўлган юридик шахс","Ҳар қандай юридик шахс","Фақат банклар"],answer:1},
+  {id:"v34",scope:"nonbank",law:"l_nbco",stem:"Давлат органларининг нобанк кредит ташкилотлари фаолиятига аралашуви:",opts:["Тақиқланади (ташкилот қарорларини мустақил қабул қилади)","Мажбурий назорат шакли","Фақат солиқ идораси учун рухсат этилади","Ҳар доим рухсат этилади"],answer:0},
+  {id:"v35",scope:"personnel",law:"l_permit",stem:"Банкнинг кузатув кенгаши ва бошқарув аъзолари лавозимга киришишдан олдин нима қилиниши шарт?",opts:["Баҳоланиши ва Марказий банк билан келишиб олиниши","Меҳнат вазирлигида рўйхатдан ўтиши","Имтиҳон топшириши","Фақат акциядорлар йиғилишида тайинланиши"],answer:0},
+  {id:"v36",scope:"personnel",law:"l_permit",stem:"Муҳим аҳамиятга эга ходимларни баҳолашдан асосий мақсад нима?",opts:["Иш ҳақи миқдорини белгилаш","Солиқ ундириш","Штатни қисқартириш","Уларнинг лавозимга мослигини (малака ва обрўсини) аниқлаш"],answer:3},
+  {id:"v37",scope:"personnel",law:"l_permit",stem:"Номзодни баҳолашда қуйидагилардан қайси бири асосий мезон ҳисобланади?",opts:["Оилавий ҳолати","Номзоднинг ёши","Касбий малака ва ишчанлик обрўси","Яшаш жойи"],answer:2},
+  {id:"v38",scope:"personnel",law:"l_permit",stem:"Баҳолаш натижаси ижобий бўлмаса нима бўлади?",opts:["Лицензия бекор қилинади","Банкка жарима солинади","Лавозимга киришиш келишилмайди","Ходим барибир тайинланади"],answer:2},
+  {id:"v39",scope:"personnel",law:"l_permit",stem:"Раҳбар ходимларни лавозимга тайинлашдан олдин келишиб олишни ким амалга оширади?",opts:["Марказий банк","Акциядорлар умумий йиғилиши","Аудиторлик ташкилоти","Ҳудудий ҳокимлик"],answer:0},
+  {id:"v40",scope:"personnel",law:"l_banks",stem:"Банк ўз молиявий операциялари бўйича қарорларни қандай қабул қилади?",opts:["Молия вазирлиги тасдиғи билан","Ҳокимлик рухсати билан","Марказий банк буйруғи билан","Мустақил равишда"],answer:3},
+  {id:"v41",scope:"personnel",law:"l_banks",stem:"Устав фондининг эллик фоиздан ортиғи давлатга тегишли корхона банк муассиси бўла оладими?",opts:["Ҳа, ҳар доим","Йўқ (қонунчиликда бошқача белгиланмаган бўлса)","Ҳа, фақат Молия вазирлиги орқали","Ҳа, чекловсиз"],answer:1},
+  {id:"v42",scope:"personnel",law:"l_cbu",stem:"Раҳбар ходимларни келишиб олиш жараёнини кузатувчи ва тартибга солувчи орган:",opts:["Меҳнат вазирлиги","Марказий банк","Касаба уюшмаси","Аудиторлар палатаси"],answer:1},
+  {id:"v43",scope:"personnel",law:"l_banks",stem:"Банкнинг ҳал этувчи эгалигига эга акциядор талабларга риоя этмаса, Марказий банк нима қила олади?",opts:["Ҳеч қандай чора кўрмайди","Чоралар ва санкциялар қўллайди","Акциядорни жиноий жавобгарликка тортади","Банкни дарҳол тугатади"],answer:1},
+  {id:"v44",scope:"personnel",law:"l_banks",stem:"Банк раҳбарлигига номзодга қўйиладиган асосий талаб:",opts:["Тегишли малака ва ишчанлик обрўсига эга бўлиш","Катта акция улушига эга бўлиш","Чет тилини билиш","Маълум ёшда бўлиш"],answer:0}
+];
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+const KB="quiz:bank:", els=id=>document.getElementById(id);
+/* Local key-value via browser localStorage (used for the question bank,
+   and as a fallback store for results when Firebase is not configured) */
+function lGet(k,d){try{const r=localStorage.getItem(KB+k);return r?JSON.parse(r):d}catch(e){return d}}
+function lSet(k,v){try{localStorage.setItem(KB+k,JSON.stringify(v))}catch(e){toast("Сақлашда хатолик · Save failed")}}
+let BANK=[], RESULTS=[];
+const BANK_VERSION = 6;   // bump when SEED changes to refresh cached banks
+
+/* ---- Results: Firebase Firestore when configured, else local ---- */
+async function saveResult(rec){
+  if(FBDB){
+    try{ await FBDB.collection("results").doc(rec.rid).set(rec); return true; }
+    catch(e){ console.error("save to Firebase failed",e); toast("Сақлаш хатоси · Save error"); }
+  }
+  RESULTS.push(rec); lSet("results",RESULTS); return true;
+}
+async function fetchResults(){
+  if(FBDB){
+    try{
+      const snap=await FBDB.collection("results").get();
+      RESULTS=snap.docs.map(d=>d.data());
+      return;
+    }catch(e){ console.error("read from Firebase failed",e); toast("Ўқиш хатоси · Read error"); }
+  }
+  RESULTS=lGet("results",[]);
+}
+
+async function load(){
+  const ver=lGet("bank_version",0);
+  BANK=lGet("bank",null);
+  if(!BANK || ver<BANK_VERSION){
+    BANK=SEED.slice();
+    lSet("bank",BANK);
+    lSet("bank_version",BANK_VERSION);
+  }
+  await fetchResults();
+}
+function toast(m){const t=els("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+let view="take";
+function setView(v){view=v;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.view===v));render()}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setView(t.dataset.view));
+
+/* ============================================================
+   ACCOUNTS & AUTH
+   role "admin"  -> all tabs, all results, question editor
+   role "employee" -> Take (own division only) + own results
+   NOTE: credentials live in this file and browser storage; this
+   is an access gate, not server-grade security.
+   ============================================================ */
+const ACCOUNTS = {
+  "admin":        {pass:"Markaziy#Admin2026",  role:"admin",    display:"Administrator"},
+  "oybek.s":      {pass:"Bank#Litsenziya72",   role:"employee", display:"Sulaymonov Oybek",   divKey:"banking"},
+  "aziz.d":       {pass:"Nobank#Kredit45",     role:"employee", display:"Djurayev Aziz",      divKey:"nonbank"},
+  "hamidulla.x":  {pass:"Rahbar#Baholash89",   role:"employee", display:"Xoliqov Hamidulla",  divKey:"personnel"}
+};
+let CURRENT=null;   // {login, role, display, divKey?}
+
+function tryLogin(login,pass){
+  const a=ACCOUNTS[(login||"").trim().toLowerCase()];
+  if(!a||a.pass!==(pass||"").trim())return false;
+  CURRENT={login:login.trim().toLowerCase(),role:a.role,display:a.display,divKey:a.divKey};
+  return true;
+}
+window.logout=()=>{CURRENT=null;quizState=null;paint()};
+
+function renderLogin(){
+  els("sessionbar").style.display="none";
+  els("tabs").style.display="none";
+  els("app").innerHTML=`<div class="card" style="max-width:420px;margin:8px auto">
+    <span class="eyebrow">Кириш · Sign in</span>
+    <h2 style="margin-top:8px">Тизимга кириш</h2>
+    <p class="muted" style="margin-top:4px">Ҳар бир ходим фақат ўз натижаларини кўради.<br>Each user sees only their own assessment.</p>
+    <label>Логин · Login</label><input id="li" autocomplete="username" placeholder="oybek.s">
+    <label>Парол · Password</label><input id="lp" type="password" autocomplete="current-password">
+    <div id="lerr" class="src" style="color:var(--bad);min-height:16px;margin-top:8px"></div>
+    <div style="margin-top:8px"><button class="btn brass" id="lbtn">Кириш · Sign in</button></div>
+    <p class="muted" style="margin-top:12px;font-size:11px">${FB_READY?"Онлайн режим · Online (results collected centrally)":"Локал режим · Local (results stay on this device)"}</p>
+  </div>`;
+  const go=()=>{
+    if(tryLogin(els("li").value,els("lp").value)){quizState=null;setView(CURRENT.role==="admin"?"reports":"take");paint();}
+    else{els("lerr").textContent="Логин ёки парол нотўғри · Invalid login or password";}
+  };
+  els("lbtn").onclick=go;
+  els("lp").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+
+/* show/hide tabs by role, set session bar, then draw current view */
+function paint(){
+  if(!CURRENT){renderLogin();return;}
+  els("sessionbar").style.display="flex";
+  els("tabs").style.display="flex";
+  els("who").textContent=`${CURRENT.display}${CURRENT.role==="admin"?" · Administrator":" · "+(DIVISIONS[CURRENT.divKey]?DIVISIONS[CURRENT.divKey].name:"")}`;
+  // Questions tab: admin only
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.style.display=(t.dataset.view==="admin"&&CURRENT.role!=="admin")?"none":"";
+  });
+  if(CURRENT.role!=="admin"&&view==="admin")view="take";
+  render();
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function questionsFor(divKey){
+  // Deliberate blend so each sitting differs and always mixes both pools:
+  // aim ~40% shared-core + ~60% division-specific, up to QUIZ_SIZE.
+  const core=shuffle(BANK.filter(q=>q.scope==="core"));
+  const spec=shuffle(BANK.filter(q=>q.scope===divKey));
+  const wantCore=Math.min(core.length, Math.round(QUIZ_SIZE*0.4));
+  const wantSpec=Math.min(spec.length, QUIZ_SIZE-wantCore);
+  let picked=core.slice(0,wantCore).concat(spec.slice(0,wantSpec));
+  // top up from whatever remains if a pool was short
+  if(picked.length<QUIZ_SIZE){
+    const rest=shuffle(core.slice(wantCore).concat(spec.slice(wantSpec)));
+    picked=picked.concat(rest.slice(0,QUIZ_SIZE-picked.length));
+  }
+  return shuffle(picked).slice(0,QUIZ_SIZE);   // fresh order every attempt
+}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function pct(n,d){return d?Math.round(100*n/d):0}
+
+/* ============================================================
+   TAKE TEST
+   ============================================================ */
+let quizState=null;
+function renderTake(){
+  const app=els("app");
+  if(!quizState){
+    const isEmp=CURRENT.role==="employee";
+    const nameField=isEmp
+      ? `<div><label>Ф.И.Ш · Employee</label><input value="${esc(CURRENT.display)}" disabled></div>`
+      : `<div><label>Ф.И.Ш · Employee name</label><input id="emp" placeholder="Ismoilova Nigora"></div>`;
+    const divField=isEmp
+      ? `<div><label>Бўлим · Division</label><input value="${esc(DIVISIONS[CURRENT.divKey].name)}" disabled></div>`
+      : `<div><label>Бўлим · Division</label><select id="div">${Object.entries(DIVISIONS).map(([k,d])=>`<option value="${k}">${esc(d.name_uz)} · ${esc(d.name)}</option>`).join("")}</select></div>`;
+    app.innerHTML=`<div class="card">
+      <span class="eyebrow">Бошлаш · Begin</span>
+      <h2 style="margin-top:8px">Ходим маълумотлари</h2>
+      <div class="row" style="margin-top:8px">${nameField}${divField}</div>
+      <p class="hint" style="margin-top:12px">Ҳар бир бўлим умумий саволлар + ўз йўналиши саволларини олади.<br>Each division gets shared-core questions plus its own legislation.</p>
+      <div style="margin-top:16px"><button class="btn brass" id="start">Тестни бошлаш · Start</button></div>
+    </div>`;
+    els("start").onclick=()=>{
+      const name=isEmp?CURRENT.display:els("emp").value.trim();
+      if(!name){toast("Исмни киритинг · Enter a name");return}
+      const divKey=isEmp?CURRENT.divKey:els("div").value;
+      const qs=questionsFor(divKey);
+      if(!qs.length){toast("Бу бўлим учун савол йўқ · No questions");return}
+      quizState={name,divKey,qs,answers:{},submitted:false};
+      render();
+    };
+    return;
+  }
+  const {name,divKey,qs,answers,submitted}=quizState;
+  const d=DIVISIONS[divKey];
+  const body=qs.map((q,i)=>{
+    const law=LAWS[q.law]||{title:"",url:"#"};
+    const badge=q.scope==="core"?`<span class="pill core">Умумий · Core</span>`:`<span class="pill">Йўналиш · Division</span>`;
+    const opts=q.opts.map((o,oi)=>{
+      let cls="opt";
+      if(submitted){if(oi===q.answer)cls+=" correct";else if(answers[q.id]===oi)cls+=" wrong";}
+      const chk=answers[q.id]===oi?"checked":"";
+      const dis=submitted?"disabled":"";
+      return `<label class="${cls}"><input type="radio" name="${q.id}" value="${oi}" ${chk} ${dis}
+        onchange="pick('${q.id}',${oi})"><span>${esc(o)}</span></label>`;
+    }).join("");
+    const srcShown=submitted?`<div class="src">Манба · Source: <a href="${law.url}" target="_blank" rel="noopener">${esc(law.title)}</a></div>`:"";
+    return `<div class="q">
+      <div class="qtop"><span class="eyebrow">Савол ${i+1} / ${qs.length}</span>${badge}</div>
+      <p class="stem">${esc(q.stem)}</p>
+      <div class="opts">${opts}</div>${srcShown}</div>`;
+  }).join("");
+
+  let head=`<div class="card"><span class="eyebrow">${esc(d.name_uz)}</span>
+    <h2 style="margin-top:6px">${esc(name)}</h2>
+    <p class="muted">${esc(d.name)} — ${qs.length} савол</p></div>`;
+
+  let result="";
+  if(submitted){
+    const correct=qs.filter(q=>answers[q.id]===q.answer).length;
+    result=`<div class="card" style="text-align:center">
+      <span class="eyebrow">Натижа · Result</span>
+      <div class="score">${correct} / ${qs.length}</div>
+      <div class="pill ${pct(correct,qs.length)>=70?'':'core'}" style="margin-top:6px">${pct(correct,qs.length)}%</div>
+      <p class="muted" style="margin-top:10px">Натижа сақланди. Ҳисоботлар бўлимида кўринг.<br>Saved — see Reports.</p>
+      <div style="margin-top:14px"><button class="btn" onclick="newAttempt()">Янги топшириш · New attempt</button></div>
+    </div>`;
+  }
+  app.innerHTML=head+`<div class="card">${body}</div>`+ (submitted?result:
+    `<div style="text-align:right"><button class="btn brass" onclick="submitQuiz()">Топшириш · Submit</button></div>`);
+  if(submitted)app.insertBefore(document.createRange().createContextualFragment(result),null);
+}
+window.pick=(qid,oi)=>{quizState.answers[qid]=oi};
+window.submitQuiz=async()=>{
+  const {qs,answers}=quizState;
+  if(Object.keys(answers).length<qs.length){if(!confirm("Баъзи саволлар жавобсиз. Топширилсинми? · Some unanswered. Submit?"))return;}
+  const perLaw={};
+  qs.forEach(q=>{const ok=answers[q.id]===q.answer;
+    perLaw[q.law]=perLaw[q.law]||{c:0,t:0};perLaw[q.law].t++;if(ok)perLaw[q.law].c++;});
+  const rec={rid:CURRENT.login+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),
+    name:quizState.name,divKey:quizState.divKey,owner:CURRENT.login,
+    correct:qs.filter(q=>answers[q.id]===q.answer).length,total:qs.length,
+    perLaw,ts:Date.now()};
+  await saveResult(rec);
+  if(FBDB && !RESULTS.some(r=>r.rid===rec.rid)) RESULTS.push(rec); // keep local view in sync
+  quizState.submitted=true;render();
+};
+window.newAttempt=()=>{quizState=null;render()};
+
+/* ============================================================
+   REPORTS
+   ============================================================ */
+function barClass(p){return p<50?"low":p<75?"mid":""}
+function renderReports(){
+  const app=els("app");
+  const isAdmin=CURRENT.role==="admin";
+  const scoped=isAdmin?RESULTS:RESULTS.filter(r=>r.owner===CURRENT.login);
+
+  if(!scoped.length){
+    if(isAdmin){
+      app.innerHTML=`<div class="card"><div class="empty">Ҳали натижалар йўқ.<br>No results yet — they will appear here as employees finish.</div>
+        <div style="text-align:center;margin-top:4px">
+          <button class="btn brass small" onclick="refreshResults()">Янгилаш · Refresh</button></div></div>`;
+      return;
+    }
+    app.innerHTML=`<div class="card"><div class="empty">Ҳали натижалар йўқ. Тест топширилгач шу ерда пайдо бўлади.<br>No results yet — take an assessment to populate reports.</div></div>`;return;
+  }
+
+  /* ---- Employee view: only their own attempts ---- */
+  if(!isAdmin){
+    const mine=scoped.slice().sort((a,b)=>b.ts-a.ts);
+    const best=Math.max(...mine.map(r=>pct(r.correct,r.total)));
+    const last=mine[0];
+    const rows=mine.map(r=>{const p=pct(r.correct,r.total);
+      return `<tr><td class="n">${r.correct}/${r.total}</td>
+        <td class="n"><b style="color:${p<50?'var(--bad)':p<75?'var(--brass-deep)':'var(--ok)'}">${p}%</b></td>
+        <td class="muted">${new Date(r.ts).toLocaleString()}</td></tr>`;}).join("");
+    // own topic gaps
+    const byLaw={};
+    mine.forEach(r=>Object.entries(r.perLaw).forEach(([l,v])=>{byLaw[l]=byLaw[l]||{c:0,t:0};byLaw[l].c+=v.c;byLaw[l].t+=v.t;}));
+    const lawRows=Object.entries(byLaw).sort((a,b)=>pct(a[1].c,a[1].t)-pct(b[1].c,b[1].t)).map(([l,v])=>{const p=pct(v.c,v.t);
+      return `<tr><td>${esc(LAWS[l]?LAWS[l].title:l)}</td>
+        <td><div class="barlabel"><span class="bar ${barClass(p)}"><i style="width:${p}%"></i></span><b>${p}%</b></div></td></tr>`;}).join("");
+    app.innerHTML=`
+      <div class="card"><span class="eyebrow">${esc(CURRENT.display)}</span>
+        <div class="split" style="margin-top:12px;align-items:center">
+          <div><div class="score">${pct(last.correct,last.total)}%</div><p class="muted">Охирги натижа · Latest</p></div>
+          <div><div class="score">${best}%</div><p class="muted">Энг яхши · Best</p></div>
+        </div></div>
+      <div class="card"><h2><span class="num">01</span>Топширишларим · My attempts</h2>
+        <table style="margin-top:12px"><tr><th class="n">Балл</th><th class="n">%</th><th>Сана</th></tr>${rows}</table></div>
+      <div class="card"><h2><span class="num">02</span>Қонунчилик бўйича · My topic gaps</h2>
+        <table style="margin-top:8px"><tr><th>Қонун / Ҳужжат</th><th>Ўртача · Avg</th></tr>${lawRows}</table></div>
+      ${FB_READY?`<div class="card"><span class="eyebrow">Автоматик сақланди · Saved automatically</span>
+        <p class="muted" style="margin-top:6px">Натижаларингиз серверга автоматик сақланади. Ҳеч нарса юбориш шарт эмас.<br>Your results save to the server automatically. Nothing to send.</p></div>`
+      :`<div class="card"><span class="eyebrow">Юбориш · Send to administrator</span>
+        <p class="muted" style="margin-top:6px">Натижаларингизни юклаб олиб, маъмурга юборинг.<br>Download your results and send them to the administrator.</p>
+        <div style="margin-top:12px"><button class="btn brass small" onclick="exportMine()">Натижаларимни юклаб олиш · Download my results</button></div></div>`}`;
+    return;
+  }
+
+  /* ---- Admin view: everything ---- */
+  // per division averages
+  const byDiv={};
+  scoped.forEach(r=>{const k=r.divKey;byDiv[k]=byDiv[k]||{c:0,t:0,n:0};byDiv[k].c+=r.correct;byDiv[k].t+=r.total;byDiv[k].n++;});
+  const divRows=Object.entries(byDiv).map(([k,v])=>{const p=pct(v.c,v.t);
+    return `<tr><td>${esc(DIVISIONS[k].name)}</td><td class="n">${v.n}</td>
+      <td><div class="barlabel"><span class="bar ${barClass(p)}"><i style="width:${p}%"></i></span><b>${p}%</b></div></td></tr>`;}).join("");
+
+  // per topic (law) gaps across all
+  const byLaw={};
+  scoped.forEach(r=>Object.entries(r.perLaw).forEach(([l,v])=>{byLaw[l]=byLaw[l]||{c:0,t:0};byLaw[l].c+=v.c;byLaw[l].t+=v.t;}));
+  const lawRows=Object.entries(byLaw).sort((a,b)=>pct(a[1].c,a[1].t)-pct(b[1].c,b[1].t)).map(([l,v])=>{const p=pct(v.c,v.t);
+    return `<tr><td>${esc(LAWS[l]?LAWS[l].title:l)}</td>
+      <td><div class="barlabel"><span class="bar ${barClass(p)}"><i style="width:${p}%"></i></span><b>${p}%</b></div></td></tr>`;}).join("");
+
+  // per employee (latest attempt shown, all listed)
+  const empRows=scoped.slice().sort((a,b)=>b.ts-a.ts).map(r=>{const p=pct(r.correct,r.total);
+    return `<tr><td>${esc(r.name)}</td><td>${esc(DIVISIONS[r.divKey].name)}</td>
+      <td class="n">${r.correct}/${r.total}</td><td class="n"><b style="color:${p<50?'var(--bad)':p<75?'var(--brass-deep)':'var(--ok)'}">${p}%</b></td>
+      <td class="muted">${new Date(r.ts).toLocaleDateString()}</td></tr>`;}).join("");
+
+  const overall=pct(scoped.reduce((s,r)=>s+r.correct,0),scoped.reduce((s,r)=>s+r.total,0));
+
+  app.innerHTML=`
+    <div class="card">
+      <span class="eyebrow">Умумий · Overview</span>
+      <div class="split" style="margin-top:12px;align-items:center">
+        <div><div class="score">${overall}%</div><p class="muted">Умумий ўртача натижа · Overall average</p></div>
+        <div><div class="score">${RESULTS.length}</div><p class="muted">Жами топширишлар · Total attempts</p></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small brass" onclick="refreshResults()">Янгилаш · Refresh</button>
+        <button class="btn small" onclick="exportCSV()">CSV юклаб олиш · Export CSV</button>
+        <button class="btn small ghost" onclick="clearResults()">Натижаларни тозалаш · Clear</button>
+      </div>
+      <p class="muted" style="margin-top:10px">${FB_READY?"Натижалар серверга автоматик тушади. «Янгилаш» энг сўнгги маълумотни юклайди.<br>Results arrive automatically. Refresh loads the latest.":"Локал режим: натижалар шу қурилмада сақланади.<br>Local mode: results are stored on this device only."}</p>
+    </div>
+    <div class="card"><h2><span class="num">01</span>Бўлимлар бўйича ўртача · Division averages</h2>
+      <table style="margin-top:12px"><tr><th>Бўлим · Division</th><th class="n">Топширишлар</th><th>Ўртача · Avg</th></tr>${divRows}</table></div>
+    <div class="card"><h2><span class="num">02</span>Қонунчилик бўйича билим камчиликлари · Topic gaps</h2>
+      <p class="muted" style="margin-top:4px">Энг паст натижадан юқорига · Weakest first</p>
+      <table style="margin-top:8px"><tr><th>Қонун / Ҳужжат · Legislation</th><th>Ўртача · Avg</th></tr>${lawRows}</table></div>
+    <div class="card"><h2><span class="num">03</span>Ходимлар бўйича натижалар · Per-employee scores</h2>
+      <table style="margin-top:12px"><tr><th>Ф.И.Ш</th><th>Бўлим</th><th class="n">Балл</th><th class="n">%</th><th>Сана</th></tr>${empRows}</table></div>`;
+}
+window.exportCSV=()=>{
+  const head=["Name","Division","Correct","Total","Percent","Date"];
+  const rows=RESULTS.map(r=>[r.name,DIVISIONS[r.divKey].name,r.correct,r.total,pct(r.correct,r.total),new Date(r.ts).toISOString()]);
+  const csv=[head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const b=new Blob([csv],{type:"text/csv"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="assessment-results.csv";a.click();toast("CSV тайёр · Exported");
+};
+/* Admin: re-read the latest results from the server */
+window.refreshResults=async()=>{ await fetchResults(); render(); toast("Янгиланди · Refreshed"); };
+
+/* Admin: clear ALL results (server + local) */
+window.clearResults=async()=>{
+  if(!confirm("Барча натижалар ўчирилсинми? · Clear all results?"))return;
+  if(FBDB){
+    try{
+      const snap=await FBDB.collection("results").get();
+      const batch=FBDB.batch();
+      snap.docs.forEach(d=>batch.delete(d.ref));
+      await batch.commit();
+    }catch(e){ console.error("clear failed",e); toast("Ўчириш хатоси · Clear error"); }
+  }
+  RESULTS=[]; lSet("results",RESULTS); render(); toast("Тозаланди · Cleared");
+};
+
+/* Employee (local mode only): download own results to send to admin */
+window.exportMine=()=>{
+  const mine=RESULTS.filter(r=>r.owner===CURRENT.login);
+  if(!mine.length){toast("Натижа йўқ · Nothing to send");return}
+  const payload={kind:"legislation-quiz-results",v:1,owner:CURRENT.login,display:CURRENT.display,results:mine};
+  const b=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);
+  a.download="results-"+CURRENT.login+".json";a.click();
+  toast("Файл юкланди · Downloaded");
+};
+
+/* ============================================================
+   ADMIN — QUESTION EDITOR
+   ============================================================ */
+function renderAdmin(){
+  const app=els("app");
+  const scopeOpts=`<option value="core">Умумий (ҳамма) · Core (all)</option>`+
+    Object.entries(DIVISIONS).map(([k,d])=>`<option value="${k}">${esc(d.name)}</option>`).join("");
+  const lawOpts=Object.entries(LAWS).map(([k,l])=>`<option value="${k}">${esc(l.title)}</option>`).join("");
+
+  const list=BANK.map((q,i)=>{
+    const badge=q.scope==="core"?`<span class="pill core">Core</span>`:`<span class="pill">${esc(DIVISIONS[q.scope]?DIVISIONS[q.scope].name:q.scope)}</span>`;
+    return `<div class="q">
+      <div class="qtop"><span class="eyebrow">№ ${i+1}</span>${badge}</div>
+      <p class="stem">${esc(q.stem)}</p>
+      <p class="muted">✓ ${esc(q.opts[q.answer])} — ${esc(LAWS[q.law]?LAWS[q.law].title:q.law)}</p>
+      <button class="btn small ghost" onclick="delQ('${q.id}')">Ўчириш · Delete</button>
+    </div>`;}).join("");
+
+  app.innerHTML=`
+    <div class="card">
+      <span class="eyebrow">Янги савол · New question</span>
+      <label>Савол матни · Question stem</label>
+      <textarea id="nStem" style="min-height:70px" placeholder="Савол... (istasangiz ikki tilda)"></textarea>
+      <div class="row">
+        <div><label>Тегишли · Scope</label><select id="nScope">${scopeOpts}</select></div>
+        <div><label>Қонун / Ҳужжат · Legislation</label><select id="nLaw">${lawOpts}</select></div>
+      </div>
+      <label>Жавоблар (ҳар қаторда битта; тўғрисини танланг) · Options — one per line</label>
+      <textarea id="nOpts" placeholder="Тўғри жавоб\nНотўғри 1\nНотўғри 2\nНотўғри 3"></textarea>
+      <label>Тўғри жавоб рақами · Correct option number</label>
+      <input id="nAns" type="number" min="1" value="1" style="max-width:120px">
+      <div style="margin-top:16px"><button class="btn brass" onclick="addQ()">Қўшиш · Add question</button></div>
+    </div>
+    <div class="card">
+      <h2>Савол банки · Question bank <span class="muted">(${BANK.length})</span></h2>
+      <div style="margin-top:8px">${list||'<div class="empty">Бўш · Empty</div>'}</div>
+    </div>`;
+}
+window.addQ=async()=>{
+  const stem=els("nStem").value.trim();
+  const opts=els("nOpts").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const ans=parseInt(els("nAns").value,10)-1;
+  if(!stem){toast("Савол матнини киритинг · Enter stem");return}
+  if(opts.length<2){toast("Камида 2 жавоб керак · Need 2+ options");return}
+  if(!(ans>=0&&ans<opts.length)){toast("Тўғри жавоб рақами нотўғри · Bad correct index");return}
+  BANK.push({id:"q"+Date.now(),scope:els("nScope").value,law:els("nLaw").value,stem,opts,answer:ans});
+  lSet("bank",BANK);toast("Қўшилди · Added");render();
+};
+window.delQ=async(id)=>{if(!confirm("Ўчирилсинми? · Delete question?"))return;BANK=BANK.filter(q=>q.id!==id);lSet("bank",BANK);render();toast("Ўчирилди · Deleted")};
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function render(){
+  if(!CURRENT){renderLogin();return;}
+  if(view==="admin"&&CURRENT.role!=="admin"){view="take";}
+  if(view==="take")renderTake(); else if(view==="reports")renderReports(); else renderAdmin();
+}
+(async()=>{await load();view="take";paint();})();
+</script>
+</body></html>
